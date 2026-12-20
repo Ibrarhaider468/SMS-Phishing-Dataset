@@ -53,6 +53,18 @@ class PredictOut(BaseModel):
     probabilities: dict[str, float]
     flags: dict[str, int]
     explanation: list[TokenOut]
+    language_warning: bool
+    warning_text: str
+
+
+WARNING_TEXT = "Ye model sirf English SMS par train hua hai, nataij bharosemand nahi"
+
+
+def language_fields(text: str) -> tuple[bool, str]:
+    # non-ASCII letters (Urdu/Arabic/Hindi). Roman Urdu Latin mein hota hai, is se nahi pakda jata.
+    letters = sum(1 for char in text if char.isalpha() and ord(char) > 127)
+    warn = len(text) > 0 and (letters / len(text)) > 0.30
+    return warn, WARNING_TEXT if warn else ""
 
 
 def _occupied(spans: list[tuple[int, int]], start: int, end: int) -> bool:
@@ -212,6 +224,7 @@ def predict(body: PredictIn, request: Request):
         for label, score in zip(model.classes_, model.predict_proba(pd_frame(frame_text))[0])
     }
     label = max(probabilities, key=probabilities.get)
+    warn, warning_text = language_fields(frame_text)
     logger.info("predict label=%s", label)
     return {
         "label": label,
@@ -219,6 +232,8 @@ def predict(body: PredictIn, request: Request):
         "probabilities": probabilities,
         "flags": detect_flags(frame_text),
         "explanation": explanation_items(frame_text, model),
+        "language_warning": warn,
+        "warning_text": warning_text,
     }
 
 

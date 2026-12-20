@@ -47,7 +47,7 @@ Accuracy is 0.973 and macro F1 is 0.916 on naive Bayes. The gap is about 0.06 be
 - Spam and smishing are the pair the models mix up. Offers and threats share words like claim, prize, and call.
 - The test set is 1,191 messages. A high ham F1 is not a promise about a new scam.
 - Two texts appear in both train and test with different labels (one spam, one smishing). Those are data errors.
-- The cleaner and the vocabulary assume English SMS in Latin letters.
+- The cleaner and the vocabulary assume English SMS. If more than 30% of the characters are non-ASCII letters (Urdu, Arabic, or Hindi script), the API sets `language_warning`. Roman Urdu is Latin letters, so that check does not catch it.
 - This is a student exhibition. It does not sit on a phone and it does not send messages anywhere.
 
 ## Architecture

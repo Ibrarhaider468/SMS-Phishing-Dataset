@@ -12,6 +12,8 @@ export interface PredictResult {
   probabilities: Record<string, number>;
   flags: { url: number; email: number; phone: number };
   explanation: TokenHit[];
+  language_warning: boolean;
+  warning_text: string;
 }
 
 export interface ExampleItem {

@@ -208,6 +208,11 @@ export function Demo({
             </div>
           ) : result ? (
             <>
+              {result.language_warning ? (
+                <p role="status" className="rounded-2xl border border-spam/50 bg-spam/15 px-4 py-3 text-sm">
+                  {result.warning_text}
+                </p>
+              ) : null}
               <article className="rounded-3xl border border-line bg-surface p-5">
                 <div className="flex items-center justify-between gap-4">
                   <div>

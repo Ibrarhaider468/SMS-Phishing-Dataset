@@ -22,7 +22,15 @@ def test_valid_predict():
         response = client.post("/predict", json={"text": HAM})
         assert response.status_code == 200
         body = response.json()
-        assert set(body) == {"label", "confidence", "probabilities", "flags", "explanation"}
+        assert set(body) == {
+            "label",
+            "confidence",
+            "probabilities",
+            "flags",
+            "explanation",
+            "language_warning",
+            "warning_text",
+        }
         assert set(body["probabilities"]) == {"ham", "spam", "smishing"}
         assert set(body["flags"]) == {"url", "email", "phone"}
 
@@ -67,3 +75,22 @@ def test_offsets_match_original():
                 assert text[item["start"] : item["end"]] == item["matched_text"]
         assert any(item["token"] == "url" and item["matched_text"] == "http://bit.ly/secure" for item in explanation)
         assert any(item["matched_text"] == "09061743386" for item in explanation)
+
+
+def test_language_warning_english():
+    with TestClient(app) as client:
+        response = client.post("/predict", json={"text": HAM})
+        body = response.json()
+        assert body["language_warning"] is False
+        assert body["warning_text"] == ""
+
+
+def test_language_warning_urdu():
+    text = "آپ کا اکاؤنٹ بند ہو گیا ہے۔ ابھی تصدیق کریں ورنہ سروس بند رہے گی"
+    with TestClient(app) as client:
+        response = client.post("/predict", json={"text": text})
+        assert response.status_code == 200
+        body = response.json()
+        assert body["language_warning"] is True
+        assert body["warning_text"] == "Ye model sirf English SMS par train hua hai, nataij bharosemand nahi"
+        assert body["label"] in {"ham", "spam", "smishing"}
