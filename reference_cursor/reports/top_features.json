@@ -1,0 +1,188 @@
+{
+  "ham": [
+    {
+      "feature": "char:i ",
+      "coefficient": 1.0238
+    },
+    {
+      "feature": "char: i ",
+      "coefficient": 0.9789
+    },
+    {
+      "feature": "word:my",
+      "coefficient": 0.8514
+    },
+    {
+      "feature": "char: i",
+      "coefficient": 0.8378
+    },
+    {
+      "feature": "word:me",
+      "coefficient": 0.7911
+    },
+    {
+      "feature": "word:lt",
+      "coefficient": 0.5435
+    },
+    {
+      "feature": "word:gt",
+      "coefficient": 0.5429
+    },
+    {
+      "feature": "word:lt gt",
+      "coefficient": 0.4874
+    },
+    {
+      "feature": "char: u ",
+      "coefficient": 0.4859
+    },
+    {
+      "feature": "word:ok",
+      "coefficient": 0.4786
+    },
+    {
+      "feature": "word:then",
+      "coefficient": 0.4425
+    },
+    {
+      "feature": "word:da",
+      "coefficient": 0.4363
+    },
+    {
+      "feature": "char:me ",
+      "coefficient": 0.4327
+    },
+    {
+      "feature": "char: me ",
+      "coefficient": 0.4278
+    },
+    {
+      "feature": "char: m",
+      "coefficient": 0.4208
+    }
+  ],
+  "smishing": [
+    {
+      "feature": "word:phone",
+      "coefficient": 1.6939
+    },
+    {
+      "feature": "word:url",
+      "coefficient": 1.4236
+    },
+    {
+      "feature": "word:call phone",
+      "coefficient": 1.1477
+    },
+    {
+      "feature": "word:phone now",
+      "coefficient": 1.0459
+    },
+    {
+      "feature": "char:ph",
+      "coefficient": 1.0193
+    },
+    {
+      "feature": "char:hone ",
+      "coefficient": 0.9906
+    },
+    {
+      "feature": "char:phone",
+      "coefficient": 0.9895
+    },
+    {
+      "feature": "char:hone",
+      "coefficient": 0.9791
+    },
+    {
+      "feature": "char:phon",
+      "coefficient": 0.9778
+    },
+    {
+      "feature": "char:pho",
+      "coefficient": 0.9709
+    },
+    {
+      "feature": "char:hon",
+      "coefficient": 0.9601
+    },
+    {
+      "feature": "word:claim",
+      "coefficient": 0.9536
+    },
+    {
+      "feature": "char: ph",
+      "coefficient": 0.9523
+    },
+    {
+      "feature": "char: phon",
+      "coefficient": 0.9136
+    },
+    {
+      "feature": "char: p",
+      "coefficient": 0.9126
+    }
+  ],
+  "spam": [
+    {
+      "feature": "word:num",
+      "coefficient": 1.779
+    },
+    {
+      "feature": "word:to num",
+      "coefficient": 1.4811
+    },
+    {
+      "feature": "char:xt",
+      "coefficient": 0.9757
+    },
+    {
+      "feature": "word:sms",
+      "coefficient": 0.843
+    },
+    {
+      "feature": "word:win",
+      "coefficient": 0.8403
+    },
+    {
+      "feature": "word:noida",
+      "coefficient": 0.8197
+    },
+    {
+      "feature": "word:txt",
+      "coefficient": 0.8045
+    },
+    {
+      "feature": "word:for",
+      "coefficient": 0.7545
+    },
+    {
+      "feature": "word:live",
+      "coefficient": 0.751
+    },
+    {
+      "feature": "char:tone",
+      "coefficient": 0.7157
+    },
+    {
+      "feature": "word:and",
+      "coefficient": 0.6957
+    },
+    {
+      "feature": "char:txt",
+      "coefficient": 0.6672
+    },
+    {
+      "feature": "word:enjoy",
+      "coefficient": 0.6521
+    },
+    {
+      "feature": "word:text",
+      "coefficient": 0.649
+    },
+    {
+      "feature": "word:tone",
+      "coefficient": 0.6469
+    }
+  ]
+}
