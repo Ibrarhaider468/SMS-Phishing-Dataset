@@ -87,7 +87,7 @@ def _text_branch(remove_stopwords, stem, keep_num_token, ngram_range, analyzer):
     )
 
 
-def build_pipeline(
+def build_features(
     use_word=True,
     use_char=True,
     use_hand=True,
@@ -96,8 +96,9 @@ def build_pipeline(
     remove_stopwords=False,
     stem=False,
     keep_num_token=True,
+    scale_hand=True,
 ):
-    """Poora feature + model pipeline. Call karne par fit nahi hota."""
+    """Feature columns. Call karne par fit nahi hota."""
     transformers = []
     if use_word:
         transformers.append(
@@ -117,22 +118,37 @@ def build_pipeline(
         )
     if use_hand:
         # length aur digits ka scale TF-IDF se bara hai, scaler sirf isi branch par
-        transformers.append(
-            (
-                "hand",
-                Pipeline(
-                    [
-                        ("make", HandCraftedFeatures()),
-                        ("scale", StandardScaler()),
-                    ]
-                ),
-                "TEXT",
-            )
-        )
+        hand_steps = [("make", HandCraftedFeatures())]
+        if scale_hand:
+            hand_steps.append(("scale", StandardScaler()))
+        transformers.append(("hand", Pipeline(hand_steps), "TEXT"))
     if use_flags:
         flag_cols = ["URL", "EMAIL", "PHONE"] if use_phone else ["URL", "EMAIL"]
         transformers.append(("flags", "passthrough", flag_cols))
-    features = ColumnTransformer(transformers, remainder="drop")
+    return ColumnTransformer(transformers, remainder="drop")
+
+
+def build_pipeline(
+    use_word=True,
+    use_char=True,
+    use_hand=True,
+    use_flags=True,
+    use_phone=True,
+    remove_stopwords=False,
+    stem=False,
+    keep_num_token=True,
+):
+    """Poora feature + model pipeline. Call karne par fit nahi hota."""
+    features = build_features(
+        use_word=use_word,
+        use_char=use_char,
+        use_hand=use_hand,
+        use_flags=use_flags,
+        use_phone=use_phone,
+        remove_stopwords=remove_stopwords,
+        stem=stem,
+        keep_num_token=keep_num_token,
+    )
     model = LogisticRegression(
         class_weight="balanced",
         solver="saga",
