@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f3efe4;
+  --bg-2: #e7e1d2;
+  --surface: #fffdf8;
+  --line: #d5cfbf;
+  --text: #16180f;
+  --muted: #5a5f52;
+  --accent: #3f5c00;
+  --stamp: #16180f;
+  --stamp-ink: #f3efe4;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0e100c;
+  --bg-2: #171a14;
+  --surface: #1b1e17;
+  --line: #31362c;
+  --text: #f4f1e8;
+  --muted: #b7bbaf;
+  --accent: #d6ff4a;
+  --stamp: #d6ff4a;
+  --stamp-ink: #14160f;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: var(--bg);
+  --color-canvas-2: var(--bg-2);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-stamp: var(--stamp);
+  --color-stamp-ink: var(--stamp-ink);
+  --color-ham: #1f9d6a;
+  --color-spam: #c4841d;
+  --color-smish: #d24b4b;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--stamp-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.mesh {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--text) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--text) 7%, transparent) 1px, transparent 1px);
+  background-size: 76px 76px;
+  mask-image: radial-gradient(ellipse at 20% 10%, black 10%, transparent 72%);
+  animation: drift 36s linear infinite;
+}
+
+.scanline {
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--accent) 70%, transparent), transparent);
+  animation: scan 1.4s ease-in-out infinite;
+}
+
+@keyframes drift {
+  from { background-position: 0 0; }
+  to { background-position: 76px 76px; }
+}
+
+@keyframes scan {
+  from { top: 0; }
+  to { top: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
