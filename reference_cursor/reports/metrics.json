@@ -1,0 +1,293 @@
+{
+  "class_names": [
+    "ham",
+    "spam",
+    "smishing"
+  ],
+  "models": {
+    "LogisticRegression": {
+      "accuracy": 0.9647,
+      "macro_precision": 0.8886,
+      "macro_recall": 0.9052,
+      "macro_f1": 0.8965,
+      "weighted_f1": 0.9653,
+      "cv_macro_f1": 0.876,
+      "cv_minus_test": -0.0205,
+      "f1_ham": 0.9912,
+      "support_ham": 967,
+      "f1_spam": 0.8137,
+      "support_spam": 98,
+      "f1_smishing": 0.8845,
+      "support_smishing": 126,
+      "per_class": {
+        "ham": {
+          "precision": 0.9948,
+          "recall": 0.9876,
+          "f1": 0.9912,
+          "support": 967
+        },
+        "spam": {
+          "precision": 0.783,
+          "recall": 0.8469,
+          "f1": 0.8137,
+          "support": 98
+        },
+        "smishing": {
+          "precision": 0.888,
+          "recall": 0.881,
+          "f1": 0.8845,
+          "support": 126
+        }
+      },
+      "confusion_matrix": [
+        [
+          955,
+          9,
+          3
+        ],
+        [
+          4,
+          83,
+          11
+        ],
+        [
+          1,
+          14,
+          111
+        ]
+      ],
+      "confusion_matrix_normalized": [
+        [
+          0.9876,
+          0.0093,
+          0.0031
+        ],
+        [
+          0.0408,
+          0.8469,
+          0.1122
+        ],
+        [
+          0.0079,
+          0.1111,
+          0.881
+        ]
+      ],
+      "avg_max_probability": 0.8808,
+      "confidence_gap": -0.0839
+    },
+    "LinearSVC": {
+      "accuracy": 0.9664,
+      "macro_precision": 0.8964,
+      "macro_recall": 0.8852,
+      "macro_f1": 0.8905,
+      "weighted_f1": 0.9661,
+      "cv_macro_f1": 0.8806,
+      "cv_minus_test": -0.0099,
+      "f1_ham": 0.9948,
+      "support_ham": 967,
+      "f1_spam": 0.8105,
+      "support_spam": 98,
+      "f1_smishing": 0.8661,
+      "support_smishing": 126,
+      "per_class": {
+        "ham": {
+          "precision": 0.9928,
+          "recall": 0.9969,
+          "f1": 0.9948,
+          "support": 967
+        },
+        "spam": {
+          "precision": 0.837,
+          "recall": 0.7857,
+          "f1": 0.8105,
+          "support": 98
+        },
+        "smishing": {
+          "precision": 0.8594,
+          "recall": 0.873,
+          "f1": 0.8661,
+          "support": 126
+        }
+      },
+      "confusion_matrix": [
+        [
+          964,
+          1,
+          2
+        ],
+        [
+          5,
+          77,
+          16
+        ],
+        [
+          2,
+          14,
+          110
+        ]
+      ],
+      "confusion_matrix_normalized": [
+        [
+          0.9969,
+          0.001,
+          0.0021
+        ],
+        [
+          0.051,
+          0.7857,
+          0.1633
+        ],
+        [
+          0.0159,
+          0.1111,
+          0.873
+        ]
+      ],
+      "avg_max_probability": null,
+      "confidence_gap": null
+    },
+    "MultinomialNB": {
+      "accuracy": 0.9731,
+      "macro_precision": 0.9155,
+      "macro_recall": 0.9163,
+      "macro_f1": 0.9155,
+      "weighted_f1": 0.9731,
+      "cv_macro_f1": 0.8815,
+      "cv_minus_test": -0.034,
+      "f1_ham": 0.9948,
+      "support_ham": 967,
+      "f1_spam": 0.8482,
+      "support_spam": 98,
+      "f1_smishing": 0.9035,
+      "support_smishing": 126,
+      "per_class": {
+        "ham": {
+          "precision": 0.9959,
+          "recall": 0.9938,
+          "f1": 0.9948,
+          "support": 967
+        },
+        "spam": {
+          "precision": 0.871,
+          "recall": 0.8265,
+          "f1": 0.8482,
+          "support": 98
+        },
+        "smishing": {
+          "precision": 0.8797,
+          "recall": 0.9286,
+          "f1": 0.9035,
+          "support": 126
+        }
+      },
+      "confusion_matrix": [
+        [
+          961,
+          3,
+          3
+        ],
+        [
+          4,
+          81,
+          13
+        ],
+        [
+          0,
+          9,
+          117
+        ]
+      ],
+      "confusion_matrix_normalized": [
+        [
+          0.9938,
+          0.0031,
+          0.0031
+        ],
+        [
+          0.0408,
+          0.8265,
+          0.1327
+        ],
+        [
+          0.0,
+          0.0714,
+          0.9286
+        ]
+      ],
+      "avg_max_probability": 0.9867,
+      "confidence_gap": 0.0136
+    },
+    "RandomForest": {
+      "accuracy": 0.958,
+      "macro_precision": 0.8888,
+      "macro_recall": 0.8549,
+      "macro_f1": 0.8711,
+      "weighted_f1": 0.9569,
+      "cv_macro_f1": 0.8664,
+      "cv_minus_test": -0.0047,
+      "f1_ham": 0.9897,
+      "support_ham": 967,
+      "f1_spam": 0.7853,
+      "support_spam": 98,
+      "f1_smishing": 0.8382,
+      "support_smishing": 126,
+      "per_class": {
+        "ham": {
+          "precision": 0.9817,
+          "recall": 0.9979,
+          "f1": 0.9897,
+          "support": 967
+        },
+        "spam": {
+          "precision": 0.8065,
+          "recall": 0.7653,
+          "f1": 0.7853,
+          "support": 98
+        },
+        "smishing": {
+          "precision": 0.8783,
+          "recall": 0.8016,
+          "f1": 0.8382,
+          "support": 126
+        }
+      },
+      "confusion_matrix": [
+        [
+          965,
+          2,
+          0
+        ],
+        [
+          9,
+          75,
+          14
+        ],
+        [
+          9,
+          16,
+          101
+        ]
+      ],
+      "confusion_matrix_normalized": [
+        [
+          0.9979,
+          0.0021,
+          0.0
+        ],
+        [
+          0.0918,
+          0.7653,
+          0.1429
+        ],
+        [
+          0.0714,
+          0.127,
+          0.8016
+        ]
+      ],
+      "avg_max_probability": 0.8689,
+      "confidence_gap": -0.0891
+    }
+  }
+}

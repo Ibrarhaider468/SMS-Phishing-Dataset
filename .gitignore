@@ -5,3 +5,4 @@ __pycache__/
 .env
 *.zip
 dist/
+reference_cursor/models/random_forest.joblib
