@@ -1,0 +1,15 @@
+# SMS Smishing Detector — project rules
+
+1. Ek waqt mein sirf ek phase. Khatam hone par ruko.
+2. Phase ke end par sirf SUMMARY (max 5 lines): kya kiya, kyun, key result, koi masla. Lambi explanation ya extra documentation file mat likho jab tak user na kahe.
+3. Code mein sirf zaroori jagah chhote Roman Urdu comments. Notebooks mein cell ke upar 1 line markdown.
+4. Leakage se bachna: dedupe split se pehle, TF-IDF/scaler/SMOTE sirf train par (Pipeline / imblearn Pipeline). Khatra ho to warn karo.
+5. random_state=42, stratified split/CV.
+6. Primary metric macro F1 + per-class F1. Accuracy 99%+ ho to leakage check karo.
+7. ML code reference_cursor/ mein. my_version/ khali rahega, usme kuch mat likhna.
+8. Koi paper/citation/DOI khud mat banao, placeholder chhodo.
+9. Koi secret/token file mein nahi.
+10. Har phase ke baad git commit (chhota message) + push. Force push kabhi nahi.
+11. Errors khud theek karo, summary mein 1 line mein batao.
+12. Commands PowerShell ke liye (venv\Scripts\Activate.ps1).
+13. Output files (figures, metrics) reports/ mein save karo, lekin notebook outputs chhote rakho (poori tables print mat karo, head/summary).
